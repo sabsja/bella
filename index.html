@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Check-In</title>
+  <meta id="themeColorMeta" name="theme-color" content="#f1f6f2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Check-In">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20180%20180%22%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20rx%3D%2240%22%20fill%3D%22%232c6e49%22%2F%3E%3Cpath%20d%3D%22M126%2054c-34%202-62%2020-66%2056%200%2011%204%2020%2010%2026%206-18%2022-35%2044-46-18%2014-31%2030-37%2046%208%204%2017%206%2027%205%2031-4%2046-32%2042-68-1-8-10-18-20-19Z%22%20fill%3D%22%23e5f1e8%22%2F%3E%3C%2Fsvg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20180%20180%22%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20rx%3D%2240%22%20fill%3D%22%232c6e49%22%2F%3E%3Cpath%20d%3D%22M126%2054c-34%202-62%2020-66%2056%200%2011%204%2020%2010%2026%206-18%2022-35%2044-46-18%2014-31%2030-37%2046%208%204%2017%206%2027%205%2031-4%2046-32%2042-68-1-8-10-18-20-19Z%22%20fill%3D%22%23e5f1e8%22%2F%3E%3C%2Fsvg%3E">
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22Daily%20Check-In%22%2C%20%22short_name%22%3A%20%22Check-In%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%23f1f6f2%22%2C%20%22theme_color%22%3A%20%22%232c6e49%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%253D%2522http%253A%252F%252Fwww.w3.org%252F2000%252Fsvg%2522%2520viewBox%253D%25220%25200%2520180%2520180%2522%253E%253Crect%2520width%253D%2522180%2522%2520height%253D%2522180%2522%2520rx%253D%252240%2522%2520fill%253D%2522%25232c6e49%2522%252F%253E%253Cpath%2520d%253D%2522M126%252054c-34%25202-62%252020-66%252056%25200%252011%25204%252020%252010%252026%25206-18%252022-35%252044-46-18%252014-31%252030-37%252046%25208%25204%252017%25206%252027%25205%252031-4%252046-32%252042-68-1-8-10-18-20-19Z%2522%2520fill%253D%2522%2523e5f1e8%2522%252F%253E%253C%252Fsvg%253E%22%2C%20%22sizes%22%3A%20%22180x180%20192x192%20512x512%22%2C%20%22type%22%3A%20%22image%2Fsvg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%20maskable%22%7D%5D%7D">
+  <style>
+    :root {
+      --bg: #f1f6f2;
+      --bg-glow-1: rgba(76, 149, 108, 0.12);
+      --bg-glow-2: rgba(44, 110, 73, 0.10);
+      --card: #ffffff;
+      --surface: #f8fbf9;
+      --surface-focus: #ffffff;
+      --border: #d5e4d8;
+      --border-strong: #b8d0bd;
+      --text: #163024;
+      --muted: #577363;
+      --soft: #7b9485;
+      --green: #2c6e49;
+      --green-hover: #215538;
+      --green-light: #e5f1e8;
+      --green-ring: rgba(44, 110, 73, 0.22);
+      --on-green: #ffffff;
+      --danger: #b5483a;
+      --danger-bg: #fbeeed;
+      --shadow: 0 10px 28px rgba(22, 48, 36, 0.06), 0 1px 3px rgba(22, 48, 36, 0.04);
+      --radius: 18px;
+      --radius-sm: 12px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f1b15;
+      --bg-glow-1: rgba(76, 149, 108, 0.14);
+      --bg-glow-2: rgba(44, 110, 73, 0.12);
+      --card: #16261e;
+      --surface: #1b2f25;
+      --surface-focus: #20372b;
+      --border: #263f32;
+      --border-strong: #355644;
+      --text: #e6f2ea;
+      --muted: #a6c1b1;
+      --soft: #7f9d8c;
+      --green: #58a67c;
+      --green-hover: #6ab98e;
+      --green-light: #1e382b;
+      --green-ring: rgba(88, 166, 124, 0.28);
+      --on-green: #0d1913;
+      --danger: #e28073;
+      --danger-bg: rgba(181, 72, 58, 0.18);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, var(--bg-glow-1), transparent 40%),
+        radial-gradient(circle at 88% 92%, var(--bg-glow-2), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 28px 16px 40px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    /* Mood check-in */
+    .mood-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .mood-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .mood-top-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .today-date {
+      font-size: 0.78rem;
+      color: var(--soft);
+    }
+
+    .theme-btn {
+      font-family: inherit;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      background: var(--green-light);
+      border-color: var(--border-strong);
+      color: var(--green);
+    }
+
+    .emoji-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .emoji-btn {
+      font-family: inherit;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 8px 11px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      color: var(--muted);
+      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .emoji-btn:hover {
+      background: var(--green-light);
+      border-color: var(--border-strong);
+    }
+
+    .emoji-btn:active {
+      transform: scale(0.97);
+    }
+
+    .emoji-btn.active {
+      background: var(--green-light);
+      border-color: var(--green);
+      color: var(--green);
+      box-shadow: 0 0 0 3px var(--green-ring);
+    }
+
+    .emoji-icon {
+      font-size: 1.75rem;
+      line-height: 1.1;
+    }
+
+    .emoji-text {
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* Tally strip */
+    .tally-box {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .tally-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .tally-title {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--soft);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .toggle-group {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .toggle-btn {
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 3px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toggle-btn.active {
+      background: var(--green);
+      color: var(--on-green);
+    }
+
+    .tally-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .tally-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 6px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tally-pill.top {
+      background: var(--green-light);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    /* Note box */
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 12px 13px;
+      resize: vertical;
+      min-height: 78px;
+      line-height: 1.45;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    textarea:focus {
+      outline: none;
+      background: var(--surface-focus);
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px var(--green-ring);
+    }
+
+    .save-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+
+    .btn-save {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: var(--green);
+      color: var(--on-green);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 10px 20px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn-save:hover {
+      background: var(--green-hover);
+    }
+
+    .btn-save:active {
+      transform: scale(0.98);
+    }
+
+    /* Notes list */
+    .notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .note-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+
+    .note-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--soft);
+      margin-bottom: 4px;
+    }
+
+    .note-text {
+      font-size: 0.92rem;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.45;
+    }
+
+    .note-del {
+      border: none;
+      background: transparent;
+      color: var(--soft);
+      font-size: 1rem;
+      line-height: 1;
+      padding: 2px 5px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .note-del:hover {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .empty-msg {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--soft);
+      padding: 14px 4px 4px;
+    }
+
+    /* Footer backup links */
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--soft);
+      padding-top: 2px;
+    }
+
+    .link-btn {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 2px 4px;
+      text-decoration: underline;
+      text-decoration-color: var(--border-strong);
+      text-underline-offset: 2px;
+    }
+
+    .link-btn:hover {
+      color: var(--green);
+      text-decoration-color: var(--green);
+    }
+
+    .hidden-input {
+      display: none;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: var(--text);
+      color: var(--bg);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 8px 15px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <!-- Top Mood Check-In + Tally -->
+    <section class="card">
+      <div class="mood-top">
+        <span class="mood-label">Today</span>
+        <div class="mood-top-right">
+          <span id="todayDate" class="today-date"></span>
+          <button id="themeToggle" type="button" class="theme-btn" aria-label="Toggle dark mode" title="Switch light/dark">
+            <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="emoji-row">
+        <button type="button" class="emoji-btn" data-mood="missing">
+          <span class="emoji-icon" aria-hidden="true">🥺</span>
+          <span class="emoji-text">Missing</span>
+        </button>
+        <button type="button" class="emoji-btn" data-mood="empty">
+          <span class="emoji-icon" aria-hidden="true">😶</span>
+          <span class="emoji-text">Numb</span>
+        </button>
+        <button type="button" class="emoji-btn" data-mood="happy">
+          <span class="emoji-icon" aria-hidden="true">😊</span>
+          <span class="emoji-text">Happy</span>
+        </button>
+      </div>
+
+      <div class="tally-box">
+        <div class="tally-head">
+          <span id="tallyLabel" class="tally-title">This month</span>
+          <div class="toggle-group" role="tablist" aria-label="Tally period">
+            <button type="button" class="toggle-btn" data-period="week">Week</button>
+            <button type="button" class="toggle-btn active" data-period="month">Month</button>
+            <button type="button" class="toggle-btn" data-period="year">Year</button>
+          </div>
+        </div>
+
+        <div class="tally-grid">
+          <div class="tally-pill" data-tally="missing">
+            <span aria-hidden="true">🥺</span>
+            <span id="count-missing">0</span>
+          </div>
+          <div class="tally-pill" data-tally="empty">
+            <span aria-hidden="true">😶</span>
+            <span id="count-empty">0</span>
+          </div>
+          <div class="tally-pill" data-tally="happy">
+            <span aria-hidden="true">😊</span>
+            <span id="count-happy">0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Thoughts / Notes -->
+    <section class="card">
+      <form id="noteForm">
+        <textarea id="noteInput" placeholder="Write your thoughts or a note..."></textarea>
+        <div class="save-row">
+          <button type="submit" class="btn-save">Save</button>
+        </div>
+      </form>
+
+      <div id="notesList" class="notes-list"></div>
+    </section>
+
+    <!-- Minimal CSV Backup -->
+    <footer class="footer">
+      <button id="exportCsvBtn" type="button" class="link-btn">Export CSV</button>
+      <span aria-hidden="true">·</span>
+      <button id="importCsvBtn" type="button" class="link-btn">Import CSV</button>
+      <input id="importCsvInput" type="file" accept=".csv,text/csv" class="hidden-input">
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = 'daily_checkin_v1';
+    const MOODS = ['missing', 'empty', 'happy'];
+
+    let state = {
+      moods: {}, // { "YYYY-MM-DD": "missing" | "empty" | "happy" }
+      notes: []  // [{ id, text, timestamp }]
+    };
+
+    let period = 'month';
+    let toastTimer = null;
+
+    function getTodayKey() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function formatDisplayDate(d) {
+      return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function formatDateTime(ts) {
+      return new Date(ts).toLocaleString(undefined, {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit'
+      });
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          state.moods = parsed.moods && typeof parsed.moods === 'object' ? parsed.moods : {};
+          state.notes = Array.isArray(parsed.notes) ? parsed.notes : [];
+        }
+      } catch (err) {
+        // Fallback to in-memory
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        // Ignore storage errors
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 1900);
+    }
+
+    function getWeekBounds(date) {
+      const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+      const diffToMon = (d.getDay() + 6) % 7; // Monday = 0, Sunday = 6
+      const start = new Date(d);
+      start.setDate(d.getDate() - diffToMon);
+      const end = new Date(start);
+      end.setDate(start.getDate() + 6);
+      const toKey = (x) =>
+        `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
+      return { start, end, startKey: toKey(start), endKey: toKey(end) };
+    }
+
+    function renderMoods() {
+      const now = new Date();
+      const todayKey = getTodayKey();
+      const todayMood = state.moods[todayKey] || null;
+      document.getElementById('todayDate').textContent = formatDisplayDate(now);
+
+      document.querySelectorAll('.emoji-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.mood === todayMood);
+      });
+
+      const counts = { missing: 0, empty: 0, happy: 0 };
+      let labelText = '';
+
+      if (period === 'week') {
+        const { start, end, startKey, endKey } = getWeekBounds(now);
+        Object.entries(state.moods).forEach(([dateKey, mood]) => {
+          if (dateKey >= startKey && dateKey <= endKey && MOODS.includes(mood)) {
+            counts[mood] += 1;
+          }
+        });
+        const fmt = (x) => x.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+        labelText = `${fmt(start)} – ${fmt(end)}`;
+      } else {
+        const prefix = period === 'month' ? todayKey.slice(0, 7) : todayKey.slice(0, 4);
+        Object.entries(state.moods).forEach(([dateKey, mood]) => {
+          if (dateKey.startsWith(prefix) && MOODS.includes(mood)) {
+            counts[mood] += 1;
+          }
+        });
+        labelText =
+          period === 'month'
+            ? now.toLocaleDateString(undefined, { month: 'long', year: 'numeric' })
+            : String(now.getFullYear());
+      }
+
+      const maxVal = Math.max(counts.missing, counts.empty, counts.happy);
+
+      MOODS.forEach((m) => {
+        document.getElementById(`count-${m}`).textContent = String(counts[m]);
+        const pill = document.querySelector(`.tally-pill[data-tally="${m}"]`);
+        pill.classList.toggle('top', maxVal > 0 && counts[m] === maxVal);
+      });
+
+      document.getElementById('tallyLabel').textContent = labelText;
+
+      document.querySelectorAll('.toggle-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.period === period);
+      });
+    }
+
+    function renderNotes() {
+      const list = document.getElementById('notesList');
+      list.innerHTML = '';
+
+      if (state.notes.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-msg';
+        empty.textContent = 'No notes yet.';
+        list.appendChild(empty);
+        return;
+      }
+
+      state.notes.forEach((item) => {
+        const card = document.createElement('article');
+        card.className = 'note-item';
+
+        const meta = document.createElement('div');
+        meta.className = 'note-meta';
+
+        const time = document.createElement('span');
+        time.textContent = formatDateTime(item.timestamp);
+
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'note-del';
+        del.setAttribute('aria-label', 'Delete note');
+        del.textContent = '×';
+        del.addEventListener('click', () => {
+          state.notes = state.notes.filter((n) => n.id !== item.id);
+          saveState();
+          renderNotes();
+          showToast('Deleted');
+        });
+
+        meta.appendChild(time);
+        meta.appendChild(del);
+
+        const text = document.createElement('div');
+        text.className = 'note-text';
+        text.textContent = item.text;
+
+        card.appendChild(meta);
+        card.appendChild(text);
+        list.appendChild(card);
+      });
+    }
+
+    // Mood click (strictly 1 per day; clicking same mood clears today)
+    document.querySelectorAll('.emoji-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const todayKey = getTodayKey();
+        const chosen = btn.dataset.mood;
+        if (state.moods[todayKey] === chosen) {
+          delete state.moods[todayKey];
+          showToast('Cleared today');
+        } else {
+          state.moods[todayKey] = chosen;
+          showToast('Saved for today');
+        }
+        saveState();
+        renderMoods();
+      });
+    });
+
+    // Month / Year toggle
+    document.querySelectorAll('.toggle-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        period = btn.dataset.period;
+        renderMoods();
+      });
+    });
+
+    // Save note
+    document.getElementById('noteForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('noteInput');
+      const text = input.value.trim();
+      if (!text) {
+        input.focus();
+        return;
+      }
+      state.notes.unshift({
+        id: String(Date.now()) + '-' + Math.random().toString(36).slice(2, 6),
+        text,
+        timestamp: Date.now()
+      });
+      input.value = '';
+      saveState();
+      renderNotes();
+      showToast('Saved');
+    });
+
+    // CSV helpers (exact text preserved with proper quote escaping)
+    function csvEscape(val) {
+      const str = String(val ?? '');
+      return `"${str.replace(/"/g, '""')}"`;
+    }
+
+    function parseCsv(text) {
+      const rows = [];
+      let row = [];
+      let field = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            field += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            field += ch;
+          }
+        } else if (ch === '"') {
+          inQuotes = true;
+        } else if (ch === ',') {
+          row.push(field);
+          field = '';
+        } else if (ch === '\r' && next === '\n') {
+          row.push(field);
+          rows.push(row);
+          row = [];
+          field = '';
+          i++;
+        } else if (ch === '\n' || ch === '\r') {
+          row.push(field);
+          rows.push(row);
+          row = [];
+          field = '';
+        } else {
+          field += ch;
+        }
+      }
+      if (field.length > 0 || row.length > 0) {
+        row.push(field);
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      const lines = ['type,date,value'];
+      Object.keys(state.moods).sort().forEach((dateKey) => {
+        lines.push(['mood', dateKey, state.moods[dateKey]].map(csvEscape).join(','));
+      });
+      state.notes.forEach((n) => {
+        lines.push(['note', new Date(n.timestamp).toISOString(), n.text].map(csvEscape).join(','));
+      });
+
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `daily-checkin-${getTodayKey()}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('CSV exported');
+    });
+
+    const importInput = document.getElementById('importCsvInput');
+    document.getElementById('importCsvBtn').addEventListener('click', () => {
+      importInput.value = '';
+      importInput.click();
+    });
+
+    importInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const rows = parseCsv(String(reader.result || ''));
+          const nextMoods = { ...state.moods };
+          const existingKeys = new Set(state.notes.map((n) => `${n.timestamp}|${n.text}`));
+          let addedNotes = 0;
+          let addedMoods = 0;
+
+          rows.forEach((cols, idx) => {
+            if (idx === 0 && cols[0] === 'type') return;
+            const [type, dateVal, content] = cols;
+            if (type === 'mood' && dateVal && MOODS.includes(content)) {
+              nextMoods[dateVal] = content;
+              addedMoods++;
+            } else if (type === 'note' && content !== undefined) {
+              const ts = Date.parse(dateVal) || Date.now();
+              const key = `${ts}|${content}`;
+              if (!existingKeys.has(key)) {
+                state.notes.push({
+                  id: String(ts) + '-' + Math.random().toString(36).slice(2, 6),
+                  text: content,
+                  timestamp: ts
+                });
+                existingKeys.add(key);
+                addedNotes++;
+              }
+            }
+          });
+
+          state.moods = nextMoods;
+          state.notes.sort((a, b) => b.timestamp - a.timestamp);
+          saveState();
+          renderMoods();
+          renderNotes();
+          showToast(`Imported ${addedMoods} mood${addedMoods === 1 ? '' : 's'}, ${addedNotes} note${addedNotes === 1 ? '' : 's'}`);
+        } catch (err) {
+          showToast('Could not read CSV');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // Theme (light / dark)
+    const THEME_KEY = 'daily_checkin_theme_v1';
+    const SUN_PATH = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>';
+    const MOON_PATH = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      document.getElementById('themeIcon').innerHTML = isDark ? SUN_PATH : MOON_PATH;
+      const meta = document.getElementById('themeColorMeta');
+      if (meta) meta.setAttribute('content', isDark ? '#0f1b15' : '#f1f6f2');
+    }
+
+    function getInitialTheme() {
+      try {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === 'dark' || saved === 'light') return saved;
+      } catch (err) {}
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (err) {}
+    });
+
+    // Init
+    applyTheme(getInitialTheme());
+    loadState();
+    renderMoods();
+    renderNotes();
+  </script>
+</body>
+</html>
